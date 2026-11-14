@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>출처와 라이선스 · 명화 속 숨바꼭질</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .credits { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+    .credits h1 { font-family: var(--serif); font-size: 32px; margin: 16px 0 4px; }
+    .credits .lede { color: var(--ink-2); margin: 0 0 18px; }
+    .credits section { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; margin: 14px 0; box-shadow: var(--shadow); }
+    .credits h2 { font-family: var(--serif); font-size: 20px; margin: 0 0 8px; }
+    .credits ul { margin: 0; padding-left: 20px; line-height: 1.7; }
+    .credits .small { color: var(--ink-3); font-size: 13px; }
+    .credits a { color: var(--accent-2); }
+    .back { display: inline-block; border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 6px 14px; text-decoration: none; color: var(--ink); cursor: pointer; }
+  </style>
+</head>
+<body>
+  <main class="credits">
+    <a class="back" id="back" href="/">← 게임으로</a>
+    <h1>출처와 라이선스</h1>
+    <p class="lede">이 게임을 만들 때 쓴 것들과 만든 사람을 적어 두었어요.</p>
+
+    <section>
+      <h2>🖼️ 명화</h2>
+      <p>기본으로 들어 있는 명화는 모두 오래전에 그려져 <b>저작권이 끝난 그림(퍼블릭 도메인)</b>이에요. 그림 파일은 <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">위키미디어 공용(Wikimedia Commons)</a>에서 받아요.</p>
+      <ul id="paintings"><li class="small">그림 목록을 불러오는 중…</li></ul>
+      <p class="small">선생님이 직접 올린 그림은 이 목록에 없어요. 그 그림은 원래 그린 사람의 저작권을 따라요.</p>
+    </section>
+
+    <section>
+      <h2>🎨 캐릭터·화면</h2>
+      <ul>
+        <li>흰색 캐릭터 모양, 색칠 도구, 게임 화면: <b>코드로 직접 만듦</b></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>🔤 글꼴</h2>
+      <ul>
+        <li><b>Gowun Batang</b> — The Gowun Batang Project Authors (류양희), SIL Open Font License 1.1 · <a href="https://fonts.google.com/specimen/Gowun+Batang" target="_blank" rel="noopener">Google Fonts</a></li>
+        <li><b>IBM Plex Sans KR</b> — IBM Corp., SIL Open Font License 1.1 · <a href="https://fonts.google.com/specimen/IBM+Plex+Sans+KR" target="_blank" rel="noopener">Google Fonts</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>🧩 프로그램 라이브러리</h2>
+      <ul>
+        <li><b>Express</b> 4.22.3 — TJ Holowaychuk 외, MIT License · <a href="https://expressjs.com/" target="_blank" rel="noopener">expressjs.com</a></li>
+        <li><b>Socket.IO</b> 4.8.4 — Guillermo Rauch와 Socket.IO 기여자, MIT License · <a href="https://socket.io/" target="_blank" rel="noopener">socket.io</a></li>
+        <li>나머지 게임 코드: <b>직접 만듦</b></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>📄 라이선스 전문</h2>
+      <p>글꼴과 라이브러리의 라이선스 전문은 <a href="/THIRD-PARTY-NOTICES.txt" target="_blank" rel="noopener">THIRD-PARTY-NOTICES.txt</a>에서 볼 수 있어요.</p>
+    </section>
+
+    <p class="credit-line">Created by gamtudyssam using AI · <span class="ver"></span></p>
+  </main>
+  <script>
+    document.getElementById('back').addEventListener('click', function (e) {
+      if (window.opener) { e.preventDefault(); window.close(); }
+      else if (history.length > 1) { e.preventDefault(); history.back(); }
+    });
+    fetch('/api/paintings').then(function (r) { return r.json(); }).then(function (list) {
+      var ul = document.getElementById('paintings');
+      ul.innerHTML = '';
+      (Array.isArray(list) ? list : list.paintings || []).forEach(function (p) {
+        var li = document.createElement('li');
+        li.textContent = p.title + ' — ' + p.artist + ' (' + p.year + ')';
+        ul.appendChild(li);
+      });
+    }).catch(function () {
+      document.getElementById('paintings').innerHTML = '<li class="small">게임 서버에서 그림 목록을 볼 수 있어요.</li>';
+    });
+  </script>
+  <script src="/js/version.js" defer></script>
+</body>
+</html>
