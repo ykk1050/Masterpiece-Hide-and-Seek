@@ -2,7 +2,35 @@
 
 게임 코드와 캐릭터 모양은 직접 만들었습니다.
 기본 명화는 모두 퍼블릭 도메인이며 Wikimedia Commons에서 받습니다(목록: 게임의 출처와 라이선스 화면).
-아래는 함께 쓰는 글꼴과 라이브러리의 라이선스 전문입니다.
+아래는 함께 쓰는 소리, 글꼴, 라이브러리의 라이선스 전문입니다.
+
+==============================================================================
+효과음: Kenney (www.kenney.nl), CC0 1.0
+==============================================================================
+Interface Sounds, RPG Audio, Music Jingles, Impact Sounds, Digital Audio 묶음에서
+일부 파일을 골라 mp3로 바꿔 public/sounds/ 에 넣었습니다.
+
+License: Creative Commons Zero, CC0 1.0 Universal
+http://creativecommons.org/publicdomain/zero/1.0/
+This content is free to use in personal, educational and commercial projects.
+Support us by crediting Kenney or www.kenney.nl (this is not mandatory)
+
+==============================================================================
+배경음악: Abstraction - Music Loop Bundle (Tallbeard Studios), CC0 1.0
+https://tallbeard.itch.io/music-loop-bundle · https://abstractionmusic.com/
+==============================================================================
+public/sounds/music.mp3 (원본 OGG를 mp3로 바꿈)
+
+This asset bundle is licensed as Public Domain (CC-0 -
+https://creativecommons.org/publicdomain/zero/1.0/)
+
+To the extent possible under law, Abstraction Music (https://abstractionmusic.com/)
+and Tallbeard Studios (https://www.abstractionmusic.com/tallbeard.htm) has waived
+all copyright and related or neighboring rights to the music contained in this
+asset pack. This work is published from the United States.
+
+All assets are available to use in any commercial or non-commercial project,
+and may be modified in any way the user chooses.
 
 ==============================================================================
 Express 4.22.3 (npm)

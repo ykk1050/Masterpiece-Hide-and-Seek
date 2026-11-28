@@ -295,3 +295,10 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; margin: 0; letter-spac
 .wait-box .pv-big { display: inline-grid; place-items: center; width: 140px; height: 140px; border-radius: 20px; background: var(--wall); margin-bottom: 12px; }
 .dots::after { content: ''; animation: dots 1.5s infinite steps(4); }
 @keyframes dots { 0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; } }
+
+/* ---------- 소리 버튼 (상단) ---------- */
+.sound-ctrl { display: inline-flex; gap: 6px; align-items: center; }
+.btn.sound-btn { min-height: 44px; min-width: 44px; padding: 4px 10px; font-size: 18px; border-radius: 10px; }
+.btn.sound-btn.vol { font-size: 13px; }
+.btn.sound-btn.off { opacity: .55; }
+.topbar .btn.sound-btn:not(.vol)#musicBtn { font-size: 13px; }

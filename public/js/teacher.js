@@ -191,6 +191,8 @@
     });
   });
 
+  Sound.mountControls(document.querySelector('.topbar'), { music: true });
+
   socket.on('room:state', onState);
   socket.on('room:characters', (list) => { chars = list; });
   socket.on('monitor:char', (c) => monitor.set(c.id, c));
@@ -199,6 +201,7 @@
     markers.add(r);
     if (!state) return;
     const name = (id) => (state.players.find((p) => p.id === id) || {}).name || '';
+    Sound.play(r.hit ? 'found' : 'miss');
     if (r.hit) MHS.toast(`찾았다! ${name(r.foundId)}`, 'ok');
     else if (r.timeout) MHS.toast('시간 초과! 다음 술래로 넘어가요', 'bad');
     else MHS.toast(r.turnOver ? '놓쳤어요! 다음 술래로 넘어가요' : '놓쳤어요!', 'bad');
@@ -208,6 +211,11 @@
     const prevPhase = state && state.phase;
     const prevSeeker = state && state.seek && state.seek.seekerId;
     if (!s.seek || s.seek.seekerId !== prevSeeker) cursor = null;
+    if (prevPhase && prevPhase !== s.phase) {
+      if (s.phase === 'hiding') Sound.play('start'); // 라운드 시작
+      else if (s.phase === 'seeking') Sound.play('end'); // 숨기 끝 · 찾기 시작
+      else if (s.phase === 'results') { Sound.play('results'); Sound.duck(4000); } // 결과 발표
+    }
     state = s;
     MHS.syncTime(s);
     if (s.phase === 'lobby' && prevPhase && prevPhase !== 'lobby') {
@@ -425,9 +433,10 @@
       const left = MHS.remaining(deadline);
       timer.textContent = MHS.fmtTime(left);
       timer.classList.toggle('low', left < 10000);
+      Sound.countdown(left);
       const tl = $('#turnLeft');
       if (tl) tl.textContent = MHS.fmtTime(left);
-    }
+    } else Sound.countdown(null);
 
     if (!painting) return;
     let list = [];

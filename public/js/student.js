@@ -76,6 +76,7 @@
         return;
       }
       sessionStorage.setItem(STORE_KEY, JSON.stringify({ code: data.code, playerId: res.playerId }));
+      if (!data.playerId) Sound.play('join');
       setMe(res.you);
       onState(res.state);
     });
@@ -99,6 +100,8 @@
     editor.setCharacter(me.shape, me.pixels);
   }
 
+  Sound.mountControls(document.querySelector('.topbar'));
+
   socket.on('player:you', setMe);
   socket.on('room:state', onState);
   socket.on('room:characters', (list) => {
@@ -110,6 +113,8 @@
     markers.add(r);
     if (!state || !me) return;
     const name = (id) => (state.players.find((p) => p.id === id) || {}).name || '';
+    if (r.seekerId === me.id) Sound.play(r.hit ? 'found' : 'miss');
+    else if (r.hit && r.foundId === me.id) Sound.play('miss');
     if (r.hit && r.foundId === me.id) MHS.toast('앗, 들켰어요! 😳', 'bad');
     else if (r.hit) MHS.toast(`${MHS.josa(name(r.seekerId), '이', '가')} ${MHS.josa(name(r.foundId), '을', '를')} 찾았어요!`, 'ok');
     else if (r.timeout) MHS.toast('시간 초과! 술래가 바뀌어요', 'bad');
@@ -120,6 +125,10 @@
     const prev = state && state.phase;
     const prevSeeker = state && state.seek && state.seek.seekerId;
     if (!s.seek || s.seek.seekerId !== prevSeeker) cursor = null;
+    const prevStage = state && state.seek && state.seek.stage;
+    if (me && s.phase === 'seeking' && s.seek && s.seek.stage === 'turn' && (prevStage !== 'turn' || s.seek.seekerId !== prevSeeker)) {
+      Sound.play('turn', { vol: s.seek.seekerId === me.id ? 1.2 : 0.7 }); // 차례 넘김 (내 차례면 더 크게)
+    }
     state = s;
     MHS.syncTime(s);
     if (s.phase === 'lobby' && prev && prev !== 'lobby') chars = [];
@@ -258,6 +267,7 @@
         lastPaintSent = Date.now();
         socket.emit('player:paint', { pixels });
       };
+      if (editor.tool !== 'picker') Sound.play('brush', { gap: 700, rate: 0.9 + Math.random() * 0.2 }); // 붓 소리 (자주 나지 않게)
       if (final || Date.now() - lastPaintSent > 400) send();
       else paintTimer = setTimeout(send, 400);
       if (final && (editor.tool === 'brush' || editor.tool === 'fill')) addRecent(editor.color);
@@ -519,9 +529,10 @@
       const left = MHS.remaining(deadline);
       timer.textContent = MHS.fmtTime(left);
       timer.classList.toggle('low', left < 10000);
+      Sound.countdown(left);
       const tl = $('#turnLeft');
       if (tl) tl.textContent = MHS.fmtTime(left);
-    }
+    } else Sound.countdown(null);
     if (!painting) return;
 
     const banner = $('#banner');
